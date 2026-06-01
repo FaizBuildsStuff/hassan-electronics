@@ -7,7 +7,7 @@ import { motion, useMotionValue } from "framer-motion";
 const products = [
   {
     id: 1,
-    image: "/products/trending/product1.png",
+    image: "/products/iphone16.PNG",
     title: "iPhone 16 Pro Max",
     price: 999,
     oldPrice: 1299,
@@ -16,7 +16,7 @@ const products = [
   },
   {
     id: 2,
-    image: "/products/trending/product1.png",
+    image: "/products/airpodspro.PNG",
     title: "AirPods Pro",
     price: 249,
     oldPrice: 329,
@@ -25,7 +25,7 @@ const products = [
   },
   {
     id: 3,
-    image: "/products/trending/product1.png",
+    image: "/products/macbookair.PNG",
     title: "MacBook Air M4",
     price: 1199,
     oldPrice: 1499,
@@ -34,7 +34,7 @@ const products = [
   },
   {
     id: 4,
-    image: "/products/trending/product1.png",
+    image: "/products/applewatch.png",
     title: "Apple Watch Ultra",
     price: 699,
     oldPrice: 899,
@@ -43,7 +43,7 @@ const products = [
   },
   {
     id: 5,
-    image: "/products/trending/product1.png",
+    image: "/products/ps5.png",
     title: "PlayStation 5",
     price: 499,
     oldPrice: 699,

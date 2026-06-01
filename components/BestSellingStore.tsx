@@ -21,46 +21,46 @@ interface Store {
 const storesData: Store[] = [
   {
     id: 1,
-    name: "Nike Sae Mall",
-    slogan: "Just do it bro!",
-    logoText: "NS",
+    name: "TechHub Pakistan",
+    slogan: "Latest Gadgets & Innovation",
+    logoText: "TH",
     products: [
-      { id: 101, image: "/products/foryou/bag.png", price: "Rp650.000" },
-      { id: 102, image: "/products/foryou/shoes1.png", price: "Rp270.000" },
-      { id: 103, image: "/products/foryou/shorts.png", price: "Rp99.000" },
+      { id: 101, image: "/products/iphone.png", price: "PKR 459,999" },
+      { id: 102, image: "/products/phonecooler.PNG", price: "PKR 3,999" },
+      { id: 103, image: "/products/speaker.PNG", price: "PKR 24,999" },
     ],
   },
   {
     id: 2,
-    name: "Barudak Disaster Mall",
-    slogan: "Unleash Your Fashion",
-    logoText: "BD",
+    name: "Apple Premium Store",
+    slogan: "Premium Apple Experience",
+    logoText: "AP",
     products: [
-      { id: 201, image: "/products/foryou/parka.png", price: "Rp324.000" },
-      { id: 202, image: "/products/foryou/shoes2.png", price: "Rp199.000" },
-      { id: 203, image: "/products/foryou/crewneck.png", price: "Rp120.000" },
+      { id: 201, image: "/products/iphone.png", price: "PKR 459,999" },
+      { id: 202, image: "/products/speaker.PNG", price: "PKR 24,999" },
+      { id: 203, image: "/products/phonecooler.PNG", price: "PKR 3,999" },
     ],
   },
   {
     id: 3,
-    name: "Galaxy Galleria Mall",
-    slogan: "Be Extraordinary",
-    logoText: "GG",
+    name: "Gaming Zone Pro",
+    slogan: "Built For Gamers",
+    logoText: "GZ",
     products: [
-      { id: 301, image: "/products/foryou/shirt.png", price: "Rp179.000" },
-      { id: 302, image: "/products/foryou/shoes1.png", price: "Rp199.000" },
-      { id: 303, image: "/products/foryou/jeans.png", price: "Rp253.000" },
+      { id: 301, image: "/products/phonecooler.PNG", price: "PKR 3,999" },
+      { id: 302, image: "/products/speaker.PNG", price: "PKR 24,999" },
+      { id: 303, image: "/products/lcd.png", price: "PKR 179,999" },
     ],
   },
   {
     id: 4,
-    name: "Aurora Well Mall",
-    slogan: "Chic, Bold, Confident",
-    logoText: "AW",
+    name: "Smart Home Center",
+    slogan: "Smart Living Starts Here",
+    logoText: "SH",
     products: [
-      { id: 401, image: "/products/foryou/bag.png", price: "Rp250.000" },
-      { id: 402, image: "/products/foryou/shorts.png", price: "Rp162.000" },
-      { id: 403, image: "/products/foryou/parka.png", price: "Rp255.000" },
+      { id: 401, image: "/products/ac.PNG", price: "PKR 184,999" },
+      { id: 402, image: "/products/freezer.PNG", price: "PKR 89,999" },
+      { id: 403, image: "/products/lcd.png", price: "PKR 179,999" },
     ],
   },
 ];
@@ -109,28 +109,25 @@ export default function BestSellingStore() {
             </div>
 
             {/* Core Image Element */}
-            <div className="relative flex-1 w-full min-h-[260px] overflow-hidden mt-2">
-              <motion.img
-                src="/products/foryou/shopping-bags.png"
-                alt="BeliBeli Mall Showcase"
-                onError={(e) => {
-                  e.currentTarget.src = "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600&q=80";
-                }}
-                whileHover={{ scale: 1.03 }}
-                transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                className="absolute inset-0 h-full w-full object-cover pointer-events-none"
-              />
-            </div>
+<div className="relative flex-1 w-full min-h-[260px] overflow-hidden mt-2">
+  <motion.img
+    src="/products/freezer.PNG"
+    alt="Dawlance Deep Freezer"
+    whileHover={{ scale: 1.03 }}
+    transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+    className="absolute inset-0 h-full w-full object-contain p-6 pointer-events-none"
+  />
+</div>
 
             {/* Poster Footer Text Context */}
-            <div className="p-6 pt-4 flex flex-col text-left z-10 bg-gradient-to-t from-[#F9F9F9] via-[#F9F9F9]/90 to-transparent group-hover:from-[#F3F3F3]">
-              <h3 className="text-2xl font-bold text-zinc-900 tracking-tight">
-                BeliBeli Mall
-              </h3>
-              <p className="mt-1 text-xs text-zinc-400 font-medium leading-relaxed max-w-[260px]">
-                Shop, Explore, Delight and Experience Mall Magic!
-              </p>
-            </div>
+<div className="p-6 pt-4 flex flex-col text-left z-10 bg-gradient-to-t from-[#F9F9F9] via-[#F9F9F9]/90 to-transparent group-hover:from-[#F3F3F3]">
+  <h3 className="text-2xl font-bold text-zinc-900 tracking-tight">
+    Dawlance Deep Freezer
+  </h3>
+  <p className="mt-1 text-xs text-zinc-400 font-medium leading-relaxed max-w-[260px]">
+    Powerful cooling, spacious storage, and energy-efficient performance for modern homes.
+  </p>
+</div>
           </div>
 
           {/* Right Block: Minimalist Boutique Grid */}

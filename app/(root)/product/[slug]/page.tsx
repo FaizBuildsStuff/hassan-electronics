@@ -20,16 +20,16 @@ interface ProductDetails {
   price: string;
   priceNum: number;
   oldPrice: string | null;
-  description: string;
-  specs: { label: string; value: string }[];
-  sizes: string[];
-  thumbnails: string[];
+  description?: string | null;
+  specs?: { label: string; value: string }[];
+  sizes?: string[];
+  thumbnails?: string[];
 }
 
 const mockProductsDatabase: ProductDetails[] = [
   {
     slug: "urbanedge-mens-jeans-collection",
-    image: "/products/foryou/jeans.png",
+    image: "/products/press.PNG",
     title: "This Ben Hogan Men's Solid Ottoman Golf Polo Shirt",
     rating: 4.8,
     reviewsCount: 125,
@@ -46,15 +46,15 @@ const mockProductsDatabase: ProductDetails[] = [
     ],
     sizes: ["S", "M", "L", "XL", "2XL", "3XL"],
     thumbnails: [
-      "/products/foryou/jeans.png",
-      "/products/foryou/shirt.png",
-      "/products/foryou/crewneck.png",
-      "/products/foryou/shorts.png"
+      "/products/press.PNG",
+      "/products/iphone.png",
+      "/products/macbookair.PNG",
+      "/products/speaker.PNG"
     ]
   },
   {
     slug: "essentials-mens-long-sleeve-oxford-shirt",
-    image: "/products/foryou/shirt.png",
+    image: "/products/iphone.png",
     title: "Essentials Men's Long-Sleeve Oxford Shirt",
     rating: 4.9,
     reviewsCount: 98,
@@ -69,19 +69,19 @@ const mockProductsDatabase: ProductDetails[] = [
     ],
     sizes: ["M", "L", "XL", "XXL"],
     thumbnails: [
-      "/products/foryou/shirt.png", 
-      "/products/foryou/crewneck.png",
-      "/products/foryou/jeans.png",
-      "/products/foryou/shorts.png"
+      "/products/iphone.png",
+      "/products/iphone16.PNG",
+      "/products/macbookair.PNG",
+      "/products/speaker.PNG"
     ] // FIXED: Maintained 4 thumbnail indicators to prevent broken responsive layout tracks
   }
 ];
 
 const bestSellers = [
-  { id: 1, title: "UrbanEdge Men's Jeans Collection", price: "Rp253.000", oldPrice: "Rp370.000", rating: 4.9, sold: "10K+", image: "/products/foryou/jeans.png" },
-  { id: 2, title: "SIMANLAN Men's Slip on Shoes Cloth Shoes Dec...", price: "Rp179.000", oldPrice: "Rp220.000", rating: 4.8, sold: "10K+", image: "/products/foryou/shoes1.png" },
-  { id: 3, title: "Malosce Adult Male Distressed Cap Men Co...", price: "Rp125.000", oldPrice: "Rp190.000", rating: 4.9, sold: "5K+", image: "/products/foryou/crewneck.png" },
-  { id: 4, title: "SCODI Mens Flannel Hoodie Shirts Long Slee...", price: "Rp325.000", oldPrice: null, rating: 4.7, sold: "6K+", image: "/products/foryou/parka.png" }
+  { id: 1, title: "UrbanEdge Men's Jeans Collection", price: "Rp253.000", oldPrice: "Rp370.000", rating: 4.9, sold: "10K+", image: "/products/press.PNG" },
+  { id: 2, title: "SIMANLAN Men's Slip on Shoes Cloth Shoes Dec...", price: "Rp179.000", oldPrice: "Rp220.000", rating: 4.8, sold: "10K+", image: "/products/iphone.png" },
+  { id: 3, title: "Malosce Adult Male Distressed Cap Men Co...", price: "Rp125.000", oldPrice: "Rp190.000", rating: 4.9, sold: "5K+", image: "/products/macbookair.PNG" },
+  { id: 4, title: "SCODI Mens Flannel Hoodie Shirts Long Slee...", price: "Rp325.000", oldPrice: null, rating: 4.7, sold: "6K+", image: "/products/speaker.PNG" }
 ];
 
 export default function ProductDetailPage() {
@@ -89,12 +89,22 @@ export default function ProductDetailPage() {
   const router = useRouter();
   const { addToCart } = useCart();
   
-  const rawSlug = params?.slug as string;
-  const productSlug = rawSlug?.toLowerCase().trim();
-  const product = mockProductsDatabase.find((item) => item.slug.toLowerCase().trim() === productSlug) || mockProductsDatabase[0];
+  const rawSlug = params?.slug as string | undefined;
+  const productSlug = typeof rawSlug === "string" ? rawSlug.toLowerCase().trim() : "";
+  const foundProduct = mockProductsDatabase.find((item) => item.slug.toLowerCase().trim() === productSlug);
+  const product = foundProduct || mockProductsDatabase[0];
 
-  const [activeImg, setActiveImg] = useState<string>(product.image);
-  const [selectedSize, setSelectedSize] = useState<string>("M");
+  // normalize image thumbnails so we always render available images
+  const thumbnails = (product.thumbnails && product.thumbnails.length > 0)
+    ? product.thumbnails
+    : product.image
+      ? [product.image]
+      : [];
+
+  const initialActive = thumbnails.length > 0 ? thumbnails[0] : (product.image || "");
+
+  const [activeImg, setActiveImg] = useState<string>(initialActive);
+  const [selectedSize, setSelectedSize] = useState<string>(product.sizes && product.sizes.length > 0 ? product.sizes[0] : "M");
   const [activeTab, setActiveTab] = useState<string>("Description");
   const [isLiked, setIsLiked] = useState<boolean>(false);
   const [addedBag, setAddedBag] = useState<boolean>(false);
@@ -106,7 +116,7 @@ export default function ProductDetailPage() {
 
   useEffect(() => {
     if (product) {
-      setActiveImg(product.image);
+      setActiveImg(thumbnails.length ? thumbnails[0] : (product.image || ""));
     }
   }, [product]);
 
@@ -182,7 +192,7 @@ export default function ProductDetailPage() {
             }}
             className="rounded-full bg-white shadow-xl border border-zinc-200 p-1 flex items-center justify-center overflow-hidden"
           >
-            <img src={product.image} className="object-contain h-full w-full mix-blend-multiply" alt="" />
+            <img src={activeImg || product.image} className="object-contain h-full w-full mix-blend-multiply" alt="" />
           </motion.div>
         )}
       </AnimatePresence>
@@ -206,7 +216,7 @@ export default function ProductDetailPage() {
           {/* LEFT MULTI-IMAGE COLUMN COMPONENT */}
           <div className="lg:col-span-7 grid grid-cols-12 gap-4">
             <div className="col-span-2 flex flex-col gap-2.5">
-              {product.thumbnails.map((thumb, index) => (
+              {thumbnails.map((thumb, index) => (
                 <button
                   key={index}
                   onClick={() => setActiveImg(thumb)}
@@ -222,7 +232,7 @@ export default function ProductDetailPage() {
             <div className="col-span-10 relative aspect-[4/3] rounded-2xl bg-[#edf0f3] border border-zinc-200/40 overflow-hidden flex items-center justify-center p-8 shadow-inner group">
               <img src={activeImg} alt="main view" className="h-full w-full object-contain mix-blend-multiply transition-transform duration-500 group-hover:scale-105" />
               <div className="absolute bottom-3 right-3 bg-white/80 backdrop-blur-sm px-2 py-1 rounded-md text-[10px] font-bold text-zinc-500 shadow-sm">
-                1/4
+                {thumbnails.length ? `${thumbnails.indexOf(activeImg) + 1}/${thumbnails.length}` : "0/0"}
               </div>
             </div>
 
@@ -288,22 +298,26 @@ export default function ProductDetailPage() {
                 <span className="text-zinc-500 hover:underline cursor-pointer">Size Guide</span>
               </div>
               <div className="flex flex-wrap gap-2 mt-1">
-                {product.sizes.map((size) => {
-                  const isChosen = selectedSize === size;
-                  return (
-                    <button
-                      key={size}
-                      onClick={() => setSelectedSize(size)}
-                      className={`h-9 min-w-[44px] rounded-xl text-xs font-bold border transition-all ${
-                        isChosen 
-                          ? "bg-zinc-950 border-transparent text-white shadow-md shadow-zinc-950/20"
-                          : "bg-white border-zinc-200 text-zinc-500 hover:border-zinc-400"
-                      }`}
-                    >
-                      {size}
-                    </button>
-                  );
-                })}
+                {product.sizes && product.sizes.length > 0 ? (
+                  product.sizes.map((size) => {
+                    const isChosen = selectedSize === size;
+                    return (
+                      <button
+                        key={size}
+                        onClick={() => setSelectedSize(size)}
+                        className={`h-9 min-w-[44px] rounded-xl text-xs font-bold border transition-all ${
+                          isChosen 
+                            ? "bg-zinc-950 border-transparent text-white shadow-md shadow-zinc-950/20"
+                            : "bg-white border-zinc-200 text-zinc-500 hover:border-zinc-400"
+                        }`}
+                      >
+                        {size}
+                      </button>
+                    );
+                  })
+                ) : (
+                  <div className="text-xs text-zinc-500 font-medium">No sizes available.</div>
+                )}
               </div>
             </div>
 
@@ -375,15 +389,19 @@ export default function ProductDetailPage() {
 
           <div>
             <h3 className="text-sm font-black text-zinc-900 mb-2">Product Details</h3>
-            <p className="text-xs sm:text-sm text-zinc-500 leading-relaxed font-medium">{product.description}</p>
-            
+            <p className="text-xs sm:text-sm text-zinc-500 leading-relaxed font-medium">{product.description ? product.description : "No info available for this product."}</p>
+
             <div className="mt-6 border-t border-zinc-100 pt-4 flex flex-col gap-2.5 max-w-xl">
-              {product.specs.map((spec, idx) => (
-                <div key={idx} className="grid grid-cols-4 text-xs font-medium">
-                  <span className="text-zinc-400 col-span-1">{spec.label}</span>
-                  <span className="text-zinc-800 font-bold col-span-3">: {spec.value}</span>
-                </div>
-              ))}
+              {product.specs && product.specs.length > 0 ? (
+                product.specs.map((spec, idx) => (
+                  <div key={idx} className="grid grid-cols-4 text-xs font-medium">
+                    <span className="text-zinc-400 col-span-1">{spec.label}</span>
+                    <span className="text-zinc-800 font-bold col-span-3">: {spec.value}</span>
+                  </div>
+                ))
+              ) : (
+                <div className="text-xs text-zinc-500 font-medium">No technical info available.</div>
+              )}
             </div>
           </div>
         </div>
@@ -406,9 +424,9 @@ export default function ProductDetailPage() {
               </div>
 
               {[
-                { title: "Goage Shorts and Big Men's 100% Cotton F...", price: "Rp220.000", img: "/products/foryou/shorts.png" },
-                { title: "Men's Easy Reader Date Black/Silver/W...", price: "Rp450.000", img: "/products/foryou/crewneck.png" },
-                { title: "Sport Running Shoes for Men Mesh Breath...", price: "Rp330.000", img: "/products/foryou/shoes1.png" }
+                { title: "Goage Shorts and Big Men's 100% Cotton F...", price: "Rp220.000", img: "/products/press.PNG" },
+                { title: "Men's Easy Reader Date Black/Silver/W...", price: "Rp450.000", img: "/products/macbookair.PNG" },
+                { title: "Sport Running Shoes for Men Mesh Breath...", price: "Rp330.000", img: "/products/iphone.png" }
               ].map((item, index) => (
                 <div key={index} className="bg-white rounded-xl p-3 border border-zinc-200/60 flex items-center gap-3 max-w-xs shadow-sm flex-1 min-w-[200px]">
                   <div className="h-12 w-12 rounded-lg bg-zinc-50 flex items-center justify-center shrink-0 border border-zinc-100 p-1">
